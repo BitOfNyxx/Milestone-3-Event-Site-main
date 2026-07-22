@@ -1,0 +1,193 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter&family=JetBrains+Mono&display=swap");
+
+/* --------------- General Styling --------------- */
+
+html {
+    margin: 0;
+}
+
+body {
+    padding: 0;
+    margin: 0;
+    background: #2E3440;
+    color: #A1D5E0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 18px;
+}
+
+.text-muted {
+    color: #c7cbcf !important;
+}
+
+.btn {
+    background: #4C566A;
+    color: #A1D5E0;
+}
+
+.btn:hover {
+    background-color: #A1D5E0;
+    color: #4C566A
+}
+
+.card {
+    margin: 1.2rem 0;
+    background-color: #4C566A;
+    border: #2E3440 solid 1px;
+}
+
+.card-text {
+    font-family: 'Inter', sans-serif;
+}
+
+.card .btn {
+    background-color: #A1D5E0;
+    color: #4C566A;
+}
+
+.card .btn:hover {
+    background-color: #4C566A;
+    color: #A1D5E0;
+    border: 1px solid #A1D5E0;
+}
+
+a {
+    color: #A1D5E0;
+    text-decoration-line: underline;
+    text-underline-offset: 4px;
+}
+
+a:hover {
+    color: #c7cbcf;
+    text-decoration-line: underline;
+    text-underline-offset: 4px;
+}
+
+/* --------------- Base Template --------------- */
+.navbar-brand,
+.navbar-nav > li > a {
+    margin: 0.5rem;
+    color: #A1D5E0;
+}
+
+.nav-link:focus, .nav-link:hover {
+    color: #A1D5E0;
+}
+
+.navbar-brand:focus, .navbar-brand:hover {
+    color: #A1D5E0;
+    text-decoration: none;
+}
+
+.navbar-brand {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.5rem;
+    text-decoration-line: underline;
+    text-underline-offset: 4px;
+}
+
+.navbar-toggler {
+    color: #A1D5E0;
+}
+
+.page-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 80vh;
+}
+
+.content-wrap {
+    flex: 1;
+}
+
+
+footer {
+    background-color: #4C566A;
+}
+
+footer li a {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    color: #A1D5E0;
+}
+
+/* --------------- Home Page --------------- */
+
+#image-div {
+    height: 30rem;
+    overflow: hidden;
+    position: relative;
+    background: url("../imgs/warren-wong-star-gazing.webp") center center / cover no-repeat fixed;
+    width: 100%;
+    color: white;
+}
+
+#section-content {
+    max-width: 25rem;
+    text-align: left;
+}
+
+#card-section {
+    margin: 3rem auto;
+}
+
+#card-section h1 {
+    margin: 3rem;
+}
+
+/* --------------- Events Page --------------- */
+
+.pagination .page-link {
+    color: #c7cbcf;
+    background-color: #4C566A;
+    border-color: #2E3440;
+}
+
+.pagination .page-link:hover {
+    background-color: #4C566A;
+    border-color: #2E3440;
+}
+
+.pagination .page-link:focus {
+    box-shadow: 0 0 0 0.2rem rgba(199, 203, 207, 0.25);
+}
+
+.event-card {
+    width: 50%;
+    margin: 2rem auto;
+}
+
+/* --------------- Admin Page --------------- */
+
+.table {
+    margin: 1rem 0;
+    width: 100%;
+    max-width: 100%;
+    background-color: transparent;
+    border-color: #c7cbcf;
+    font-family: 'Inter', sans-serif;
+    color: #A1D5E0;
+}
+
+.table thead th {
+    border-top: 0;
+    background-color: #4C566A;
+}
+
+td a {
+    color: #A1D5E0;
+    text-underline-color: #A1D5E0;
+    text-underline-offset: 4px;
+}
+
+td a:hover {
+    color: #c7cbcf;
+}
+
+/* --------------- Media Queries --------------- */
+
+@media (max-width: 768px) {
+
+    .event-card {
+        width: 80%;
+    }
+}

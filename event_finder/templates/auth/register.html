@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}Event Haven - Register{% endblock %}
+
+{% block content %}
+    <div class="row">
+        <div class="col-sm-6 offset-sm-3 col-md-8 offset-md-2 col-lg-6 offset-lg-3 text-center">
+            <h2 class="mb-3">Register</h2>
+            <form method="POST" action="{{ url_for('auth.register') }}">
+                <div class="mb-3">
+                    <label for="username" class="form-label">Username</label>
+                    <input type="text" class="form-control" id="username" name="username" minlength="4"
+                           maxlength="50" value="{{ request.args.get('username', '') }}" required>
+                </div>
+                <div class="mb-3">
+                    <label for="fname" class="form-label">First Name</label>
+                    <input type="text" class="form-control" id="fname" name="fname" minlength="3" maxlength="50"
+                           value="{{ request.args.get('first_name', '') }}"
+                           required>
+                </div>
+                <div class="mb-3">
+                    <label for="lname" class="form-label">Last Name</label>
+                    <input type="text" class="form-control" id="lname" name="lname" minlength="3" maxlength="50"
+                           value="{{ request.args.get('last_name', '') }}"
+                           required>
+                </div>
+                <div class="mb-3">
+                    <small>Passwords MUST: Be 8 characters or more; Contain a Upper Case letter, Number and special
+                        character</small>
+                    <br>
+                    <label for="password" class="form-label mt-2">Password</label>
+                    <input type="password" class="form-control" id="password" name="password" minlength="8"
+                           maxlength="32" pattern="[a-zA-Z0-9!@#$%^&*()_+{}|:'<>?-=[]\\;,./`~]*" required>
+                </div>
+                <div class="mb-3">
+                    <label for="confirm-password" class="form-label">Confirm Password</label>
+                    <input type="password" class="form-control" id="confirm-password" name="confirm-password"
+                           minlength="8" maxlength="32" pattern="[a-zA-Z0-9!@#$%^&*()_+{}|:'<>?-=[]\\;,./`~]*"
+                           required>
+                </div>
+                <button type="submit" class="btn mb-4">Register</button>
+            </form>
+        </div>
+    </div>
+{% endblock %}

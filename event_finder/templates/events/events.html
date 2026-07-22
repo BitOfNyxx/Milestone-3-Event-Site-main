@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Event Haven - Events{% endblock %}
+
+{% block content %}
+
+    <h1 class="text-center">Events</h1>
+    {% if 'user_uuid' in session %}
+        <div class="col-12 text-center">
+            <a href="{{ url_for('event.create_event') }}" class="btn my-2">Add Event</a>
+        </div>
+    {% else %}
+        <div class="col-12 text-center">
+            <a href="{{ url_for('auth.login') }}" class="btn my-2">Add Event</a>
+        </div>
+    {% endif %}
+
+
+    {% for event in events.items %}
+        <div class="card event-card">
+            <div class="card-body text-center">
+                <p class="card-title h5">{{ event.title }}</p>
+                <p class="card-text">{{ event.date.strftime('%A, %b %d, %Y') }}</p>
+                <p class="card-text">{{ event.description }}</p>
+                <a href="{{ url_for('event.event_info', event_id=event.id) }}" class="btn">View Details</a>
+            </div>
+        </div>
+    {% endfor %}
+
+    <nav aria-label="Event Page navigation">
+        <ul class="pagination justify-content-center mt-4">
+            {% if events.has_prev %}
+                <li class="page-item">
+                    <a class="page-link" href="{{ url_for('event.events', page=events.prev_num) }}">Previous</a>
+                </li>
+            {% endif %}
+
+            {% for page_num in events.iter_pages() %}
+                {% if page_num %}
+                    {% if events.page == page_num %}
+                        <li class="page-item active"><a class="page-link" href="#">{{ page_num }}</a></li>
+                    {% else %}
+                        <li class="page-item"><a class="page-link"
+                                                 href="{{ url_for('event.events', page=page_num) }}">{{ page_num }}</a>
+                        </li>
+                    {% endif %}
+                {% else %}
+                    <li class="page-item disabled"><span class="page-link">...</span></li>
+                {% endif %}
+            {% endfor %}
+
+            {% if events.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="{{ url_for('event.events', page=events.next_num) }}">Next</a>
+                </li>
+            {% endif %}
+        </ul>
+    </nav>
+{% endblock %}
